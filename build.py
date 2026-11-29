@@ -662,10 +662,10 @@ html = f'''<!DOCTYPE html>
     <h2 class="section-heading de">Forschung</h2>
     <h2 class="section-heading en">Research</h2>
     <p class="de" style="font-family:var(--serif);font-style:italic;color:var(--ink-light);font-size:1rem;line-height:1.8;max-width:640px;">
-      Meine Forschung bewegt sich an der Schnittstelle von Bildungsgeschichte, Technologieentwicklung und Educational Governance. Besonders interessiere ich mich für die Rolle nichtstaatlicher Akteure im Bildungswesen.
+      In meiner Forschung beschäftige ich mich mit der Rolle von Bildungspolitik und öffentlicher Verwaltung im digitalen Wandel. Politik hat viel mit Geld und Interessen zu tun, daher versuche ich, politische Einflusssphären und ökonomische Ressourcen systematisch mitzudenken.  Aktuelle Entwicklungen lassen sich aus meiner Sicht nur verstehen, wenn man ihre Geschichte kennt. Wer nicht jedem Trend hinterherlaufen möchte, sollte wissen, wie das öffentliche Bildungswesen zu dem geworden ist, was es heute ist.
     </p>
     <p class="en" style="font-family:var(--serif);font-style:italic;color:var(--ink-light);font-size:1rem;line-height:1.8;max-width:640px;">
-      My research lies at the intersection of educational history, technology development, and governance, with a focus on the role of non-state actors in public education.
+      My research examines the role of education policy and public administration in digital transformation. Politics is closely tied to money and interests, so I try to take political spheres of influence and economic resources systematically into account. In my view, current developments can only be understood by knowing their history. Anyone who does not want to chase every trend should know how public education became what it is today.
     </p>
     <div id="keywords-section" style="margin-top:1.5rem;{keywords_section_style}">
       <p style="font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:0.75rem;" class="de">Schlagwörter aus ORCID</p>
