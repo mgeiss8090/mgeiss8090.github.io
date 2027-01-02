@@ -100,8 +100,8 @@ footer { padding:1rem 4vw; font-size:.75rem; color:var(--light); }
   :root { --bar:5.5rem; }
   .name { top:1.5rem; left:1.2rem; }
   #home .nav { top:6rem; left:1.2rem; }
-  #home img { width:90vw; }
-  #home { min-height:max(100svh, calc(17rem + 90vw)); }
+  #home img { width:max(12rem, min(100vw, calc(100svh - 13rem))); }
+  #home { min-height:max(100svh, 25rem); }
   #home .lang { top:1.6rem; bottom:auto; right:1.2rem; }
   .bar { padding:1rem 1.2rem .8rem; }
   .layout { grid-template-columns:1fr; padding:0 1.2rem; }
@@ -1222,7 +1222,7 @@ footer { padding:1rem 4vw; font-size:.75rem; color:var(--light); }
 </div>
 
 <footer>
-  <span>© 2027 Michael Geiss · <a href="/impressum.html">Impressum</a> · <span class="de">Daten via</span><span class="en">Data via</span> ORCID · Built 2027-01-02 16:36 UTC</span>
+  <span>© 2027 Michael Geiss · <a href="/impressum.html">Impressum</a> · <span class="de">Daten via</span><span class="en">Data via</span> ORCID · Built 2027-01-02 16:44 UTC</span>
 </footer>
 <script>
 function setLang(lang) {
@@ -1246,6 +1246,15 @@ function spy() {
 addEventListener('scroll', spy, { passive: true });
 addEventListener('resize', spy);
 spy();
+
+// the hat turns green while a menu entry is hovered or focused
+const drawings = document.querySelectorAll('img[src="drawing.jpg"]');
+new Image().src = 'drawing-green.jpg';
+const hat = file => drawings.forEach(img => { img.src = file; });
+document.querySelectorAll('.nav a').forEach(a => {
+  ['mouseenter', 'focus'].forEach(e => a.addEventListener(e, () => hat('drawing-green.jpg')));
+  ['mouseleave', 'blur', 'click'].forEach(e => a.addEventListener(e, () => hat('drawing.jpg')));
+});
 
 function filterPubs(type) {
   document.querySelectorAll('.pub-filter').forEach(b => b.classList.toggle('active', b.dataset.filter === type));
