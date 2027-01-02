@@ -260,35 +260,36 @@ CSS = '''
 @font-face { font-family: 'Roboto'; src: url('fonts/roboto-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Roboto'; src: url('fonts/roboto-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 
-:root { --ink:#1a1a1a; --light:#666; --rule:#ddd; --green:#488a54; --slab:'Roboto Slab',Georgia,serif; --sans:'Roboto',system-ui,sans-serif; --big:clamp(1.15rem,2.5vw,1.75rem); }
+:root { --ink:#1a1a1a; --light:#666; --rule:#ddd; --green:#488a54; --slab:'Roboto Slab',Georgia,serif; --sans:'Roboto',system-ui,sans-serif; --big:clamp(1.15rem,2.5vw,1.75rem); --bar:6rem; }
 * { box-sizing:border-box; margin:0; padding:0; }
-body { background:#fff; color:var(--ink); font:400 1rem/1.6 var(--sans); min-height:100vh; display:flex; flex-direction:column; }
+html { scroll-behavior:smooth; }
+body { background:#fff; color:var(--ink); font:400 1rem/1.6 var(--sans); }
 a { color:inherit; }
 body.lang-en .de, body.lang-de .en { display:none; }
 .nav { font:400 var(--big)/1.22 var(--slab); }
 .nav a { text-decoration:none; }
-.nav a:hover { color:var(--green); }
-.nav a.active { color:var(--green); font-weight:700; }
+.nav a:hover, .nav a.active { color:var(--green); }
+.lang button { background:none; border:0; cursor:pointer; font:400 .8rem var(--slab); color:var(--ink); margin-left:.6rem; }
+.lang button.active { color:var(--green); }
 
-/* start page */
-#home { position:relative; min-height:calc(100vh - 3rem); }
+/* start screen, drawing stands on its bottom edge */
+#home { position:relative; min-height:100vh; min-height:100svh; }
 .name { position:absolute; top:3vw; left:2.7vw; font:400 var(--big)/1.22 var(--slab); }
-#home .nav { position:absolute; top:3vw; left:70%; display:flex; flex-direction:column; }
-#home img { display:block; width:min(44vw,70vh); margin:0 auto; padding-top:0; position:relative; top:13vw; mix-blend-mode:multiply; pointer-events:none; }
+#home .nav { position:absolute; top:3vw; left:70%; display:flex; flex-direction:column; z-index:1; }
+#home img { display:block; width:min(44vw,70vh); position:absolute; bottom:0; left:50%; transform:translateX(-50%); }
+#home .lang { position:absolute; right:2.7vw; bottom:.8rem; }
 
-/* section pages */
-#sub { display:none; flex:1; flex-direction:column; padding:3vw 4vw 2rem; }
-body.inner #home { display:none; }
-body.inner #sub { display:flex; }
-#sub .nav { display:flex; flex-wrap:wrap; column-gap:.5em; }
-#sub .nav a:not(:last-child)::after { content:'·'; margin-left:.5em; color:var(--ink); font-weight:400; }
-.layout { flex:1; display:grid; grid-template-columns:minmax(0,69fr) minmax(0,23fr); gap:3vw; align-items:start; padding-top:3rem; }
+/* sections */
+.bar { position:sticky; top:0; z-index:2; background:#fff; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:2rem 4vw 1.2rem; }
+.bar .nav { display:flex; flex-wrap:wrap; column-gap:.5em; }
+.bar .nav a:not(:last-child)::after { content:'·'; margin-left:.5em; color:var(--ink); }
+.bar .lang { white-space:nowrap; }
+.layout { display:grid; grid-template-columns:minmax(0,69fr) minmax(0,23fr); gap:3vw; padding:0 4vw; }
 .side { display:block; width:46%; margin:0 auto; }
-.layout > a { position:sticky; top:35vh; margin-top:22vh; }
-.layout > div { align-self:stretch; display:flex; flex-direction:column; }
-.view { display:none; }
-.view.current { display:block; }
-#forschung.current { margin:auto 0; }
+.layout > a { position:sticky; top:40vh; align-self:start; }
+.view { padding:3rem 0 5rem; scroll-margin-top:var(--bar); }
+#forschung { min-height:75vh; display:flex; flex-direction:column; justify-content:center; }
+#kontakt { min-height:70vh; }
 .research { font:italic 400 clamp(1.1rem,2.3vw,1.6rem)/1.28 var(--sans); text-align:center; }
 h2 { font:700 1.3rem/1.3 var(--slab); margin:2rem 0 .8rem; }
 .view h2:first-child { margin-top:0; }
@@ -299,9 +300,9 @@ h2 { font:700 1.3rem/1.3 var(--slab); margin:2rem 0 .8rem; }
 .cv-table td:first-child { width:8rem; color:var(--light); white-space:nowrap; padding-right:1rem; }
 .cv-table em { display:block; color:var(--light); }
 
-.pub-filters { display:flex; flex-wrap:wrap; gap:.2rem 1.2rem; margin-bottom:2rem; }
-.pub-filter, .lang button { background:none; border:0; cursor:pointer; font:400 1rem var(--slab); color:var(--ink); }
-.pub-filter.active, .lang button.active { color:var(--green); font-weight:700; }
+.pub-filters { display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin-bottom:2rem; }
+.pub-filter { background:none; border:0; cursor:pointer; padding:0; font:400 .85rem var(--sans); color:var(--light); }
+.pub-filter.active { color:var(--green); text-decoration:underline; text-underline-offset:.35em; }
 .pub-year-group { margin-bottom:2rem; }
 .pub-year { font:700 1.1rem var(--slab); border-bottom:1px solid var(--rule); }
 .pub-item { padding:.7rem 0; }
@@ -313,31 +314,20 @@ h2 { font:700 1.3rem/1.3 var(--slab); margin:2rem 0 .8rem; }
 .project-title { font:700 1.1rem/1.35 var(--slab); }
 .contact p { margin-bottom:1.2rem; }
 
-footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem; padding:.6rem 2.7vw; font-size:.75rem; color:var(--light); }
-.lang button { font-size:.8rem; margin-left:.6rem; }
-
-/* drawing stands on the bottom edge of the start page */
-#home { min-height:100vh; min-height:100svh; }
-#home img { position:absolute; top:auto; bottom:0; left:50%; transform:translateX(-50%); }
-body:not(.inner) footer { position:absolute; bottom:0; left:0; right:0; pointer-events:none; }
-body:not(.inner) footer a, body:not(.inner) footer button { pointer-events:auto; }
-body:not(.inner) .source { display:none; }
-.who { align-self:flex-start; font:400 1.05rem var(--slab); color:var(--light); text-decoration:none; margin-bottom:.6rem; }
-.who:hover { color:var(--green); }
-.pub-filters { gap:.3rem 1rem; }
-.pub-filter { font:400 .85rem var(--sans); color:var(--light); padding:0; }
-.pub-filter.active { color:var(--green); font-weight:400; text-decoration:underline; text-underline-offset:.35em; }
+footer { padding:1rem 4vw; font-size:.75rem; color:var(--light); }
 
 @media (max-width:700px) {
+  :root { --bar:5.5rem; }
   .name { top:1.5rem; left:1.2rem; }
   #home .nav { top:6rem; left:1.2rem; }
   #home img { width:90vw; }
   #home { min-height:max(100svh, calc(17rem + 90vw)); }
-  body:not(.inner) footer { top:6rem; bottom:auto; left:auto; right:1.2rem; padding:0; flex-direction:column; align-items:flex-end; }
-  #sub { padding:1.5rem 1.2rem; }
-  .layout { grid-template-columns:1fr; padding-top:2rem; }
+  #home .lang { top:1.6rem; bottom:auto; right:1.2rem; }
+  .bar { padding:1rem 1.2rem .8rem; }
+  .layout { grid-template-columns:1fr; padding:0 1.2rem; }
   .layout > a { display:none; }
   .cv-table td:first-child { width:6rem; white-space:normal; }
+  footer { padding:1rem 1.2rem; }
 }
 '''
 
@@ -382,23 +372,23 @@ function setLang(lang) {
   document.body.classList.remove('lang-de', 'lang-en');
   document.body.classList.add('lang-' + lang);
   document.documentElement.lang = lang;
-  document.getElementById('btn-de').classList.toggle('active', lang === 'de');
-  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.querySelectorAll('.btn-de').forEach(b => b.classList.toggle('active', lang === 'de'));
+  document.querySelectorAll('.btn-en').forEach(b => b.classList.toggle('active', lang === 'en'));
   try { localStorage.setItem('lang', lang); } catch (e) {}
 }
 let saved; try { saved = localStorage.getItem('lang'); } catch (e) {}
 setLang(saved || 'en');
 
-function route() {
-  const id = location.hash.slice(1);
-  const view = [...document.querySelectorAll('.view')].find(v => v.id === id);
-  document.body.classList.toggle('inner', !!view);
-  document.querySelectorAll('.view').forEach(v => v.classList.toggle('current', v === view));
-  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.hash === '#' + id));
-  window.scrollTo(0, 0);
+// highlight the menu entry of the section being read
+function spy() {
+  const views = [...document.querySelectorAll('.view')];
+  let current = views.filter(v => v.getBoundingClientRect().top < document.querySelector('.bar').offsetHeight + 60).pop();
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = views[views.length - 1];
+  document.querySelectorAll('.bar .nav a').forEach(a => a.classList.toggle('active', !!current && a.hash === '#' + current.id));
 }
-addEventListener('hashchange', route);
-route();
+addEventListener('scroll', spy, { passive: true });
+addEventListener('resize', spy);
+spy();
 
 function filterPubs(type) {
   document.querySelectorAll('.pub-filter').forEach(b => b.classList.toggle('active', b.dataset.filter === type));
@@ -413,22 +403,22 @@ function filterPubs(type) {
 '''
 
 BODY = f'''<body class="lang-en">
-<noscript><style>#sub{{display:flex}} .view{{display:block;margin-bottom:3rem}}</style></noscript>
 
 <div id="home">
   <h1 class="name">Michael Geiss<br><span class="de">Erziehungswissenschaft</span><span class="en">Education Studies</span></h1>
   <nav class="nav"><a href="#vita"><span class="de">Vita</span><span class="en">Vita</span></a><a href="#forschung"><span class="de">Forschung</span><span class="en">Research</span></a><a href="#publikationen"><span class="de">Publikationen</span><span class="en">Publications</span></a><a href="#projekte"><span class="de">Projekte</span><span class="en">Projects</span></a><a href="#kontakt"><span class="de">Kontakt</span><span class="en">Contact</span></a></nav>
   <img src="drawing.jpg" alt="">
+  <span class="lang"><button class="btn-de" onclick="setLang('de')">DE</button><button class="btn-en" onclick="setLang('en')">EN</button></span>
 </div>
 
 <div id="sub">
-  <a class="who" href="#">Michael Geiss</a>
-  <nav class="nav"><a href="#vita"><span class="de">Vita</span><span class="en">Vita</span></a><a href="#forschung"><span class="de">Forschung</span><span class="en">Research</span></a><a href="#publikationen"><span class="de">Publikationen</span><span class="en">Publications</span></a><a href="#projekte"><span class="de">Projekte</span><span class="en">Projects</span></a><a href="#kontakt"><span class="de">Kontakt</span><span class="en">Contact</span></a></nav>
+  <div class="bar">
+    <nav class="nav"><a href="#vita"><span class="de">Vita</span><span class="en">Vita</span></a><a href="#forschung"><span class="de">Forschung</span><span class="en">Research</span></a><a href="#publikationen"><span class="de">Publikationen</span><span class="en">Publications</span></a><a href="#projekte"><span class="de">Projekte</span><span class="en">Projects</span></a><a href="#kontakt"><span class="de">Kontakt</span><span class="en">Contact</span></a></nav>
+    <span class="lang"><button class="btn-de" onclick="setLang('de')">DE</button><button class="btn-en" onclick="setLang('en')">EN</button></span>
+  </div>
   <main class="layout">
     <div>
       <section class="view" id="vita">
-        <p class="de">Leiter Zentrum Bildung und Digitaler Wandel &amp; Professor für Erziehungswissenschaft, Pädagogische Hochschule Zürich</p>
-        <p class="en">Head of the Centre for Education and Digital Transformation &amp; Professor of Education, Zurich University of Teacher Education</p>
         <h2 class="de">Ausbildung</h2><h2 class="en">Education</h2>
         <table class="cv-table">{education_html}</table>
         <h2 class="de">Anstellungen</h2><h2 class="en">Employment</h2>
@@ -472,13 +462,12 @@ BODY = f'''<body class="lang-en">
         <p style="{urls_card_style}">{urls_html}</p>
       </section>
     </div>
-    <a href="#"><img class="side" src="drawing.jpg" alt="Home"></a>
+    <a href="#home"><img class="side" src="drawing.jpg" alt="Home"></a>
   </main>
 </div>
 
 <footer>
-  <span>© {datetime.now().year} Michael Geiss · <a href="/impressum.html">Impressum</a><span class="source"> · <span class="de">Daten via</span><span class="en">Data via</span> ORCID · Built {build_date}</span></span>
-  <span class="lang"><button onclick="setLang('de')" id="btn-de">DE</button><button onclick="setLang('en')" id="btn-en">EN</button></span>
+  <span>© {datetime.now().year} Michael Geiss · <a href="/impressum.html">Impressum</a> · <span class="de">Daten via</span><span class="en">Data via</span> ORCID · Built {build_date}</span>
 </footer>
 '''
 
